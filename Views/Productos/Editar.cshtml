@@ -1,0 +1,131 @@
+﻿@using Gasolinera.Models.Entidades
+@model Producto
+
+@{
+    ViewBag.Title = "Editar producto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="card mt-4">
+    <div class="card-header bg-warning">
+        <h4 class="mb-0">Editar producto</h4>
+    </div>
+
+    <div class="card-body">
+        @using (Html.BeginForm("Editar", "Productos", FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            @Html.HiddenFor(modelo => modelo.IdProducto)
+
+            if (!ViewData.ModelState.IsValid)
+            {
+                @Html.ValidationSummary(
+                    false,
+                    "",
+                    new { @class = "alert alert-danger" }
+                )
+            }
+
+            <div class="mb-3">
+                @Html.LabelFor(
+                    modelo => modelo.Nombre,
+                    new { @class = "form-label" }
+                )
+
+                @Html.TextBoxFor(
+                    modelo => modelo.Nombre,
+                    new { @class = "form-control" }
+                )
+
+                @Html.ValidationMessageFor(
+                    modelo => modelo.Nombre,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(
+                    modelo => modelo.Precio,
+                    new { @class = "form-label" }
+                )
+
+                @Html.TextBoxFor(
+                    modelo => modelo.Precio,
+                    new
+                    {
+                        @class = "form-control",
+                        type = "number",
+                        step = "0.01",
+                        min = "0.01"
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    modelo => modelo.Precio,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(
+                    modelo => modelo.Stock,
+                    new { @class = "form-label" }
+                )
+
+                @Html.TextBoxFor(
+                    modelo => modelo.Stock,
+                    new
+                    {
+                        @class = "form-control",
+                        type = "number",
+                        min = "0"
+                    }
+                )
+
+                @Html.ValidationMessageFor(
+                    modelo => modelo.Stock,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(
+                    modelo => modelo.Categoria,
+                    new { @class = "form-label" }
+                )
+
+                @Html.DropDownListFor(
+                    modelo => modelo.Categoria,
+                    (List<SelectListItem>)ViewBag.Categorias,
+                    "-- Seleccione una categoría --",
+                    new { @class = "form-select" }
+                )
+
+                @Html.ValidationMessageFor(
+                    modelo => modelo.Categoria,
+                    "",
+                    new { @class = "text-danger" }
+                )
+            </div>
+
+            <button type="submit" class="btn btn-success">
+                Actualizar
+            </button>
+
+            @Html.ActionLink(
+                "Volver",
+                "Index",
+                "Productos",
+                null,
+                new { @class = "btn btn-secondary" }
+            )
+        }
+    </div>
+</div>
+
+@section scripts {
+    @Scripts.Render("~/bundles/jqueryval")
+}
